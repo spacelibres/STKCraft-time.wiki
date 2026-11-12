@@ -17,6 +17,40 @@ let sclk = SclkKernel::parse(&std::fs::read_to_string("mro_sclk.tsc")?, -74)?;
 let eop = EopTable::from_finals2000a(&std::fs::read_to_string("finals2000A.all")?)?;
 ```
 
+## Kernel date literals
+
+A text kernel may write an epoch as `EPOCH = @2000-JAN-01-12:00:00`. NAIF
+resolves such a literal with `TPARSE` into seconds past J2000. It is a bare
+kernel constant: no UTC, TT or TDB conversion is implied, and no
+leap-second kernel is consulted, so a pre-1972 literal is an ordinary
+value rather than `HistoricalUtcRequiresExplicitModel`.
+
+```rust
+use stkcraft_time::kernel_date::parse_kernel_date;
+
+let epoch = parse_kernel_date("@2001-FEB-29")?;
+assert_eq!(epoch.seconds_past_j2000, 36_676_800.0);
+assert_eq!((epoch.year, epoch.month, epoch.day), (2001, 3, 1));
+# Ok::<(), stkcraft_time::TimeError>(())
+```
+
+| Form | Example |
+|---|---|
+| `Y-MON-D` / `Y-MM-D` | `@2000-JAN-01` |
+| `D-MON-Y` | `@31-JAN-1987` |
+| `MON-D-Y` with `-` or `/` | `@March-7-1987`, `@feb/4/1987` |
+| Any of the above plus `HH:MM[:SS[.fff]]` | `@2000-JAN-01-12:00:00` |
+
+A month may be abbreviated or spelled in full, in any case. A day past
+the end of its month rolls forward (`@2001-FEB-29` is `2001-03-01`).
+Two-digit years, ordinal day-of-year (`@2000-060`), empty literals and
+free text return `KernelDateUnsupported`. That error is deliberately
+separate from `LskMissing`/`SclkMissing`: a present literal must never be
+reported as an absent variable or replaced by a default epoch.
+
+LSK `DELTET/DELTA_AT` dates are stricter: an impossible calendar day makes
+the kernel invalid (`LskParse`) instead of rolling forward.
+
 ## LSK
 
 See [Leap seconds and the LSK](Leap-Seconds-and-LSK) for the parsed

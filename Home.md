@@ -41,7 +41,7 @@ From crates.io — <https://crates.io/crates/stkcraft-time>:
 
 ```toml
 [dependencies]
-stkcraft-time = "0.1.24"
+stkcraft-time = "0.1.25"
 ```
 
 ```sh
@@ -51,7 +51,7 @@ cargo add stkcraft-time
 `no_std` with `alloc`:
 
 ```toml
-stkcraft-time = { version = "0.1.24", default-features = false }
+stkcraft-time = { version = "0.1.25", default-features = false }
 ```
 
 Minimum supported Rust version: **1.75**. The library forbids `unsafe`.
@@ -111,8 +111,8 @@ asserted that the underlying data does not support.
 
 ## Status
 
-- Latest release: **0.1.24** (crates.io and GitHub Releases).
-- 153 tests by default, 166 with the `mcp` feature.
+- Latest release: **0.1.25** (crates.io and GitHub Releases).
+- 163 tests by default, 176 with the `mcp` feature.
 - CI runs on Linux, macOS and Windows, plus MSRV 1.75, `wasm32-unknown-unknown`
   and `thumbv7em-none-eabi`.
 - License: MIT.

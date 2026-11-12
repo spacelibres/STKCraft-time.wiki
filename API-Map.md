@@ -17,6 +17,7 @@ The authoritative, exhaustive listing is the rustdoc at
 | `epoch` | `Epoch` and `UtcDateTime` |
 | `error` | `TimeError` |
 | `format` | ISO 8601, RFC 3339, RFC 2822, SPICE, `strftime`, `etcal` |
+| `kernel_date` | N0067 `@date` literals from text kernels |
 | `leap` | `LeapSecondTable`, policies, sources, `DELTET` constants |
 | `lsk` | `KPL/LSK` parser |
 | `sclk` | `KPL/SCLK` type-1 parser and conversions |
@@ -29,6 +30,7 @@ The authoritative, exhaustive listing is the rustdoc at
 | Task | Call |
 |---|---|
 | Parse an LSK | `LeapSecondTable::from_lsk(text)` / `builtin()` / `lsk::parse_lsk(text)` |
+| Resolve a kernel `@date` | `kernel_date::parse_kernel_date(text)` |
 | UTC → TAI | `convert::utc_to_tai(&dt, Calendar, &lsk)` |
 | TAI → UTC | `convert::tai_to_utc(epoch, Calendar, &lsk)` |
 | UTC → ET | `convert::utc_to_et(&dt, Calendar, &lsk)` |
@@ -72,6 +74,7 @@ The authoritative, exhaustive listing is the rustdoc at
 | `LeapSecondTable` | parsed LSK plus policy and source |
 | `EopTable` | parsed `UT1 - UTC` samples |
 | `SclkKernel` | parsed type-1 clock |
+| `KernelDate` | seconds past J2000 plus normalized calendar fields |
 | `SclkClock` / `SclkMap` | kernel + LSK bound to string ↔ ET conversion |
 | `NaifEt` / `IauTdb` | model-tagged ET and scientific TDB, not interchangeable |
 | `TimeError` | single error type for the library |
@@ -109,4 +112,5 @@ calendar::jd_to_mjd(jd)
 | `SclkPartitionsUnsupported` | field/string conversion on a partitioned clock |
 | `LskParse` / `LskMissing` | LSK text or missing `DELTET` variable |
 | `InvalidFormat` | unsupported `strftime` token |
+| `KernelDateUnsupported` | unsupported `@date` literal; never a missing-kernel report |
 | `Overflow` | reserved for checked arithmetic |
