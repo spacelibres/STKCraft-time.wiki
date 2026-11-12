@@ -1,4 +1,24 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/spacelibres/STKCraft_web/main/public/brand/albatross.svg" alt="STKCraft — Albatross" width="160">
+</p>
+
+<p align="center">
+  <a href="https://crates.io/crates/stkcraft-time"><img src="https://img.shields.io/crates/v/stkcraft-time.svg" alt="crates.io version"></a>
+  <a href="https://docs.rs/stkcraft-time"><img src="https://docs.rs/stkcraft-time/badge.svg" alt="docs.rs"></a>
+  <a href="https://crates.io/crates/stkcraft-time"><img src="https://img.shields.io/crates/d/stkcraft-time.svg" alt="crates.io downloads"></a>
+  <a href="https://github.com/spacelibres/STKCraft-time/releases"><img src="https://img.shields.io/github/v/release/spacelibres/STKCraft-time" alt="GitHub release"></a>
+  <a href="https://github.com/spacelibres/STKCraft-time/actions/workflows/ci.yml"><img src="https://github.com/spacelibres/STKCraft-time/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/spacelibres/STKCraft-time/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/MSRV-1.75-blue.svg" alt="MSRV 1.75">
+  <img src="https://img.shields.io/badge/no__std-supported-green.svg" alt="no_std supported">
+</p>
+
 # STKCraft-time
+
+**Crate:** <https://crates.io/crates/stkcraft-time>
+**API reference:** <https://docs.rs/stkcraft-time>
+**Source:** <https://github.com/spacelibres/STKCraft-time>
+**Releases:** <https://github.com/spacelibres/STKCraft-time/releases>
 
 `stkcraft-time` is a clean-room Rust implementation of the time-scale model
 documented by the NASA Navigation and Ancillary Information Facility (NAIF)
@@ -16,6 +36,8 @@ data files the caller supplies.
 - Releases: <https://github.com/spacelibres/STKCraft-time/releases>
 
 ## Install
+
+From crates.io — <https://crates.io/crates/stkcraft-time>:
 
 ```toml
 [dependencies]

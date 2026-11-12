@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="Home"><img src="https://raw.githubusercontent.com/spacelibres/STKCraft_web/main/public/brand/albatross.png" alt="STKCraft — Albatross" width="72"></a>
+</p>
+
 **STKCraft-time**
 
 - [Home](Home)
@@ -20,7 +24,11 @@
 
 ---
 
+[![crates.io](https://img.shields.io/crates/v/stkcraft-time.svg)](https://crates.io/crates/stkcraft-time)
+[![docs.rs](https://docs.rs/stkcraft-time/badge.svg)](https://docs.rs/stkcraft-time)
+
 - [crates.io](https://crates.io/crates/stkcraft-time)
 - [API reference](https://docs.rs/stkcraft-time)
 - [Releases](https://github.com/spacelibres/STKCraft-time/releases)
 - [Source](https://github.com/spacelibres/STKCraft-time)
+- [STKCraft](https://www.stkcraft.com)
