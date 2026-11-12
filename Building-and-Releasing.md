@@ -38,7 +38,13 @@ Offline (committed data):
 ```sh
 cargo test --test spice_golden        # 82 CSPICE vectors
 cargo test --test version_sync        # documented versions match Cargo.toml
+cargo test --test api_index           # public API index matches src/
 ```
+
+`tests/api_index.rs` parses every `pub` item in `src/*.rs` and requires a
+matching entry in the `docs/API.md` index. Adding a public item without
+documenting it fails the build, and so does leaving a removed item in the
+index; the failure lists the exact names.
 
 Against external references (needs network or local data):
 

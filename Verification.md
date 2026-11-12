@@ -49,8 +49,8 @@ value near `1.6e9` seconds (year 2050).
 ## The test matrix
 
 ```sh
-cargo test --all-targets                  # 150 tests
-cargo test --all-targets --features mcp   # 163 tests
+cargo test --all-targets                  # 153 tests
+cargo test --all-targets --features mcp   # 166 tests
 cargo test --release --features mcp
 cargo clippy --all-targets -- -D warnings
 cargo +1.75.0 check --all-targets --features mcp
