@@ -1,1 +1,101 @@
-Welcome to the STKCraft-time wiki!
+# STKCraft-time
+
+`stkcraft-time` is a clean-room Rust implementation of the time-scale model
+documented by the NASA Navigation and Ancillary Information Facility (NAIF)
+in the **SPICE Time Subsystem Required Reading**, driven by a **Leapseconds
+Kernel (LSK)**.
+
+It does not link CSPICE, does not port CSPICE source code, and does not
+require an ephemeris kernel. UTC, TAI, TT, TDB/ET, GPS, UT1, TCG, TCB and
+type-1 spacecraft clocks are computed from published definitions plus the
+data files the caller supplies.
+
+- Source: <https://github.com/spacelibres/STKCraft-time>
+- API reference: <https://docs.rs/stkcraft-time>
+- crates.io: <https://crates.io/crates/stkcraft-time>
+- Releases: <https://github.com/spacelibres/STKCraft-time/releases>
+
+## Install
+
+```toml
+[dependencies]
+stkcraft-time = "0.1.20"
+```
+
+```sh
+cargo add stkcraft-time
+```
+
+`no_std` with `alloc`:
+
+```toml
+stkcraft-time = { version = "0.1.20", default-features = false }
+```
+
+Minimum supported Rust version: **1.75**. The library forbids `unsafe`.
+
+## 30-second example
+
+```rust
+use stkcraft_time::calendar::Calendar;
+use stkcraft_time::convert::{tai_to_et, tai_to_utc, utc_to_tai};
+use stkcraft_time::{LeapSecondTable, UtcDateTime};
+
+let lsk = LeapSecondTable::builtin()?;           // bundled naif0012.tls
+let utc = UtcDateTime::new(2016, 12, 31, 23, 59, 60.5);
+
+let tai = utc_to_tai(&utc, Calendar::Gregorian, &lsk)?;
+let et = tai_to_et(tai, &lsk);
+let back = tai_to_utc(tai, Calendar::Gregorian, &lsk)?;
+
+assert!((et - 536_500_868.683_929_8).abs() < 1e-9);
+assert_eq!(back.second, 60.5);
+```
+
+## What this library is, and is not
+
+| It is | It is not |
+|---|---|
+| A time-scale converter driven by explicit kernels | An ephemeris engine |
+| Bit-compatible with CSPICE time conversions | A CSPICE binding |
+| `no_std`-capable with integer epoch arithmetic | A wrapper around `chrono`/`time` |
+| Explicit about data coverage and model limits | A source of leap-second predictions |
+| Verified against CSPICE, ERFA/SOFA and IERS data | A claim of unbounded physical accuracy |
+
+Every number on these pages is either published by NAIF/IAU/IERS and cited,
+or measured inside this repository with a command you can rerun. Nothing is
+asserted that the underlying data does not support.
+
+## Pages
+
+| Page | Contents |
+|---|---|
+| [Time scales](Time-Scales) | Definitions, exact relations, origins, and which scale to use |
+| [Leap seconds and the LSK](Leap-Seconds-and-LSK) | `TAI - UTC`, LSK parsing, policies, day lengths, pre-1972 UTC |
+| [Kernels](Kernels) | LSK, SCLK and EOP: formats, parsed fields, validation |
+| [Epoch and duration](Epoch-and-Duration) | Integer+nanosecond representation, checked arithmetic, series |
+| [UT1 and EOP](UT1-and-EOP) | `UT1 - UTC`, leap-aware interpolation, range semantics, limits |
+| [Spacecraft clocks](SCLK) | Type-1 ticks, offsets, piecewise-linear mapping, partitions |
+| [Formatting](Formatting) | Precision, rounding and carry rules, calendars, `strftime` |
+| [TDB models](TDB-Models) | NAIF ET, the compact approximation, IAU DTDB, and the `contract` types |
+| [Verification](Verification) | Every measured comparison, with reproduction commands |
+| [no_std and embedded](no_std-and-Embedded) | Features, `libm`, tested targets, MSRV |
+| [MCP server](MCP-Server) | Tools, JSON-RPC transport, limits, client setup |
+| [API map](API-Map) | Modules and the function to call for each task |
+| [Design and non-goals](Design-and-Non-Goals) | The rules the implementation must keep |
+| [Building and releasing](Building-and-Releasing) | Toolchains, test matrix, release process |
+| [Troubleshooting](Troubleshooting) | Error meanings and the usual causes |
+
+## Status
+
+- Latest release: **0.1.20** (crates.io and GitHub Releases).
+- 150 tests by default, 163 with the `mcp` feature.
+- CI runs on Linux, macOS and Windows, plus MSRV 1.75, `wasm32-unknown-unknown`
+  and `thumbv7em-none-eabi`.
+- License: MIT.
+
+## Getting help
+
+Use the [issue tracker](https://github.com/spacelibres/STKCraft-time/issues).
+Include the crate version, the enabled features, the kernel files in use
+(LSK/SCLK/EOP names and dates), and the exact input that failed.
