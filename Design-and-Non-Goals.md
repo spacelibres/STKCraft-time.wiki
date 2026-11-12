@@ -62,7 +62,7 @@ functions. The `contract` module makes the distinction type-level, so a
 | Ephemeris computation (SPK/DEF) | out of scope; use SPICE |
 | Subdaily EOP terms (ocean tides, libration) | documented IERS requirement, not a daily-series job |
 | Leap-second prediction | data cannot support it |
-| `str2et` text grammar | typed constructors instead of guessing |
+| Full `str2et` text grammar | kernel `@date` literals and typed constructors cover the exercised forms; general civil text is not guessed |
 | SCLK clock types other than 1 | not needed by supported missions |
 | Partition-aware SCLK strings | parsed and exposed, not applied |
 | MCP over network transports | stdio only, by design |

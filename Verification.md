@@ -25,6 +25,8 @@ matrix. The exact figures and step-by-step commands are on
 | TCB vs ERFA, same epochs | ERFA/SOFA | `2.384e-7 s` (`f64` limit) |
 | IAU DTDB vs ERFA, 1218 samples 1950-2050 | ERFA/SOFA | `4.6e-18 s` |
 | Compact TDB vs ERFA, daily 1950-2050 | ERFA/SOFA | `36.5e-6 s` residual |
+| Kernel date literals, 163 native captures | CSPICE N0067 FURNSH | 158 accepted constants, all bit-exact after the 0.1.27 and 0.1.28 repairs |
+| Kernel date grammar, 416 inputs | CSPICE N0067 FURNSH | 345 bit-exact values, 71 explicit rejections |
 
 Figures near `e-7 s` at magnitudes of `1e8`-`1e9` seconds are the spacing of
 an `f64` at that magnitude, not model error. `2.384e-7 s` is the spacing of a
@@ -49,8 +51,8 @@ value near `1.6e9` seconds (year 2050).
 ## The test matrix
 
 ```sh
-cargo test --all-targets                  # 163 tests
-cargo test --all-targets --features mcp   # 176 tests
+cargo test --all-targets                  # 165 tests
+cargo test --all-targets --features mcp   # 178 tests
 cargo test --release --features mcp
 cargo clippy --all-targets -- -D warnings
 cargo +1.75.0 check --all-targets --features mcp
@@ -66,6 +68,7 @@ CI runs these on every push and tag.
 Every comparison above has an entry point:
 
 - `cargo test --test spice_golden` — 82 CSPICE vectors, offline.
+- `cargo test --test kernel_dates`, `--test kernel_date_fractional_exact`, `--test kernel_date_grammar_exact` — native kernel-date literals, offline.
 - `cargo test --test time_contract` — checked contract against CSPICE
   `STR2ET`.
 - `cargo test --test sclk_spice` — 10 871 bit-exact SCLK cases.

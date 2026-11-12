@@ -15,6 +15,7 @@
 | `SclkUnsupported` | clock type other than 1 | not implemented |
 | `InvalidDate` / `InvalidTime` / `InvalidSecond` | civil fields outside the calendar or `0..61 s` | validate input before conversion |
 | `InvalidFormat` | unsupported `%` token in `strftime` | see the token list in [Formatting](Formatting) |
+| `KernelDateUnsupported` | kernel `@date` literal outside the exercised N0067 grammar | check the literal against the [grammar scope](https://github.com/spacelibres/STKCraft-time/blob/main/docs/reference/KERNEL_DATE_GRAMMAR.md) |
 | panic from `Epoch::from_*` | non-finite or out-of-range input | use `checked_from_*` for untrusted input |
 
 ## Questions that come up
@@ -66,9 +67,11 @@ that magnitude (about 60 ns). More digits are not more accuracy.
 
 ### Can I format or parse an arbitrary date string?
 
-Formatting yes, parsing no. There is no `str2et`-style parser and no attempt
-to infer a calendar or a leap-second policy from text. Construct
-`UtcDateTime` explicitly.
+Formatting yes. A kernel `@date` literal is resolved by
+`kernel_date::parse_kernel_date`, which implements the exercised N0067
+`TPARTV`/`TPARSE` profile without time-scale conversion. There is no general
+`str2et`-style parser for arbitrary civil text, and no attempt to infer a
+calendar or leap-second policy from text: construct `UtcDateTime` explicitly.
 
 ### Why does `Epoch::from_parts` panic instead of wrapping?
 

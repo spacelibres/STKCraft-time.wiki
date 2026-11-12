@@ -17,7 +17,7 @@ The authoritative, exhaustive listing is the rustdoc at
 | `epoch` | `Epoch` and `UtcDateTime` |
 | `error` | `TimeError` |
 | `format` | ISO 8601, RFC 3339, RFC 2822, SPICE, `strftime`, `etcal` |
-| `kernel_date` | N0067 `@date` literals from text kernels |
+| `kernel_date` | N0067 `@date` literals (exercised TPARTV/TPARSE profile) |
 | `leap` | `LeapSecondTable`, policies, sources, `DELTET` constants |
 | `lsk` | `KPL/LSK` parser |
 | `sclk` | `KPL/SCLK` type-1 parser and conversions |

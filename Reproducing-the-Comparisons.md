@@ -20,6 +20,7 @@ Two kinds of checks exist:
 | `tests/golden/pre_1972.csv` | 93 | ERFA `iauDat` | `<= 2 ns` |
 | `tests/golden/wgc2_kernel_selection.csv` | 4 epochs × 3 LSKs | live WGC2 | WGC2 rounding |
 | `tests/golden/tcg_tcb.csv`, `dtdb.csv` | 950 / 1218 | ERFA/SOFA | `2.384e-7 s` / `4.6e-18 s` |
+| `tests/reference/kernel-dates/native.tsv` | 416 | CSPICE N0067 FURNSH | bit-exact |
 
 ```sh
 cargo test
@@ -192,6 +193,26 @@ measured rather than asserted:
 ```sh
 printf '2000-01-01T12:00:00\n' | cargo run --release --bin tdb-compare
 ```
+
+## Kernel date literals (offline)
+
+A text kernel may carry `@date` literals. The parser is checked against the
+native N0067 FURNSH/GDPOOL result for every captured input, comparing the
+binary64 bits directly.
+
+```sh
+cargo test --test kernel_dates
+cargo test --test kernel_date_fractional_exact
+cargo test --test kernel_date_grammar_exact
+```
+
+The first test retains the original eleven-literal checkpoint. The second
+pins the seven fractional-second cases that differed by one ULP before the
+arithmetic repair. The third compares the 416-input corpus: 345 numeric
+results and 71 explicit rejections. Original captures, the C oracle source
+and the toolchain profile are in `docs/reference/kernel-date-native/` and
+`docs/reference/kernel-date-grammar-native/`. Inputs and native outputs are
+never adjusted; see the [exact grammar scope](https://github.com/spacelibres/STKCraft-time/blob/main/docs/reference/KERNEL_DATE_GRAMMAR.md).
 
 ## Version consistency (offline)
 

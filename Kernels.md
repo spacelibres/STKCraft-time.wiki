@@ -34,19 +34,23 @@ assert_eq!((epoch.year, epoch.month, epoch.day), (2001, 3, 1));
 # Ok::<(), stkcraft_time::TimeError>(())
 ```
 
-| Form | Example |
-|---|---|
-| `Y-MON-D` / `Y-MM-D` | `@2000-JAN-01` |
-| `D-MON-Y` | `@31-JAN-1987` |
-| `MON-D-Y` with `-` or `/` | `@March-7-1987`, `@feb/4/1987` |
-| Any of the above plus `HH:MM[:SS[.fff]]` | `@2000-JAN-01-12:00:00` |
+A month name is any prefix of at least three letters, in any case. A day
+past the end of its month rolls forward (`@2001-FEB-29` is `2001-03-01`).
 
-A month may be abbreviated or spelled in full, in any case. A day past
-the end of its month rolls forward (`@2001-FEB-29` is `2001-03-01`).
-Two-digit years, ordinal day-of-year (`@2000-060`), empty literals and
-free text return `KernelDateUnsupported`. That error is deliberately
-separate from `LskMissing`/`SclkMissing`: a present literal must never be
-reported as an absent variable or replaced by a default epoch.
+Year selection follows N0067 `TPARTV` token precedence, not an assumed
+`DD-MON-YY` reading. An integer token of at least 1000 is a year; a year
+token in `0..=99` expands over the native 1969--2068 window. So
+`@31-JAN-1987` is 1987-01-31, while `@19-JAN-87` is 2019-03-28 (token
+`19` is the year and token `87` is an out-of-range day). Mixed dash/slash
+separators, `JD`-marked Julian dates and the exercised ISO ordinal forms
+are supported.
+
+Standalone `@2000-060`, empty literals and free text return
+`KernelDateUnsupported`. That error is deliberately separate from
+`LskMissing`/`SclkMissing`: a present literal must never be reported as an
+absent variable or replaced by a default epoch. Full TPARSE grammar
+conformance is not claimed; see the
+[exact scope](https://github.com/spacelibres/STKCraft-time/blob/main/docs/reference/KERNEL_DATE_GRAMMAR.md).
 
 LSK `DELTET/DELTA_AT` dates are stricter: an impossible calendar day makes
 the kernel invalid (`LskParse`) instead of rolling forward.
