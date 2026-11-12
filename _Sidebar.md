@@ -10,6 +10,7 @@
 - [Formatting](Formatting)
 - [TDB models](TDB-Models)
 - [Verification](Verification)
+- [Reproducing the comparisons](Reproducing-the-Comparisons)
 - [no_std and embedded](no_std-and-Embedded)
 - [MCP server](MCP-Server)
 - [API map](API-Map)

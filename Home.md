@@ -78,7 +78,8 @@ asserted that the underlying data does not support.
 | [Spacecraft clocks](SCLK) | Type-1 ticks, offsets, piecewise-linear mapping, partitions |
 | [Formatting](Formatting) | Precision, rounding and carry rules, calendars, `strftime` |
 | [TDB models](TDB-Models) | NAIF ET, the compact approximation, IAU DTDB, and the `contract` types |
-| [Verification](Verification) | Every measured comparison, with reproduction commands |
+| [Verification](Verification) | Summary of every measured comparison, and what is not claimed |
+| [Reproducing the comparisons](Reproducing-the-Comparisons) | Commands and raw output for each comparison |
 | [no_std and embedded](no_std-and-Embedded) | Features, `libm`, tested targets, MSRV |
 | [MCP server](MCP-Server) | Tools, JSON-RPC transport, limits, client setup |
 | [API map](API-Map) | Modules and the function to call for each task |
