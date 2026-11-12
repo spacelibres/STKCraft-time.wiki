@@ -28,7 +28,7 @@ The authoritative, exhaustive listing is the rustdoc at
 
 | Task | Call |
 |---|---|
-| Parse an LSK | `LeapSecondTable::from_lsk(text)` / `LeapSecondTable::builtin()` |
+| Parse an LSK | `LeapSecondTable::from_lsk(text)` / `builtin()` / `lsk::parse_lsk(text)` |
 | UTC → TAI | `convert::utc_to_tai(&dt, Calendar, &lsk)` |
 | TAI → UTC | `convert::tai_to_utc(epoch, Calendar, &lsk)` |
 | UTC → ET | `convert::utc_to_et(&dt, Calendar, &lsk)` |
@@ -49,6 +49,7 @@ The authoritative, exhaustive listing is the rustdoc at
 | ET → ticks | `SclkKernel::et_to_ticks(et, &lsk)` |
 | Fields ↔ ticks | `ticks_from_fields`, `fields_from_ticks` |
 | Parse encoded ticks | `parse_string`, `format_string` |
+| SCLK string ↔ ET | `SclkClock { kernel, lsk }` via the `SclkMap` trait |
 | Parse EOP | `EopTable::from_finals2000a(text)` and `_series` |
 | Restrict to observations | `EopTable::observed_only()` |
 | Coverage / range | `LeapSecondTable::coverage()`, `EopTable::range()` |
@@ -58,18 +59,23 @@ The authoritative, exhaustive listing is the rustdoc at
 | Checked epoch input | `Epoch::checked_from_parts`, `checked_from_tai_seconds` |
 | Checked duration | `Duration::checked_from_parts`, `checked_add`, `checked_sub`, ... |
 | Scientific vs NAIF contract | `contract::ScientificContext`, `contract::NaifEt` |
+| Checked UTC → ET / ET → UTC | `TimeContext::utc_to_et`, `TimeContext::et_to_utc` |
+| Scientific TDB (checked) | `ScientificContext::to_tdb`, `to_tdb_at_observer` |
 
 ## Types worth knowing
 
 | Type | Note |
 |---|---|
 | `Epoch` | canonical continuous TAI instant |
-| `UtcDateTime` | civil fields plus the calendar they belong to |
+| `UtcDateTime` | civil fields; the calendar is passed to each conversion |
 | `Duration` | exact signed duration |
 | `LeapSecondTable` | parsed LSK plus policy and source |
 | `EopTable` | parsed `UT1 - UTC` samples |
 | `SclkKernel` | parsed type-1 clock |
+| `SclkClock` / `SclkMap` | kernel + LSK bound to string ↔ ET conversion |
+| `NaifEt` / `IauTdb` | model-tagged ET and scientific TDB, not interchangeable |
 | `TimeError` | single error type for the library |
+| `DtdbError` | invalid `dtdb` arguments or date outside the model guard |
 | `ContractError` | errors from the `contract` module |
 
 ## Calendar helpers

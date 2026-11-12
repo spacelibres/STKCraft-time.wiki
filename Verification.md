@@ -10,9 +10,13 @@ matrix. The exact figures and step-by-step commands are on
 | Comparison | Reference | Result |
 |---|---|---|
 | UTC → ET, 82 vectors | CSPICE | max difference `1.1e-12 s` |
+| Contract UTC → ET, 910 cases | CSPICE N0067 `STR2ET` | bit-exact |
+| NAIF decimal tokens, 800 | CSPICE N0067 `PRSDP` | bit-exact |
 | Live WebGeocalc `TIME_CONVERSION` | WGC2 2.11.2 | max difference `2.847e-7 s` (its output rounding) |
 | Kernel selection sweep | WGC2 with 3 LSKs | every comparable value to WGC2 rounding |
-| SCLK ticks → ET, 64 samples | CSPICE `sct2e` | max difference `1.788e-7 s` |
+| SCLK ticks ↔ ET, 10 871 cases | CSPICE `sct2e` / `sce2c` | bit-exact, two mission kernels |
+| Observer TDB, 724 cases | pyerfa observer oracle | `< 2e-17 s` |
+| Pre-1972 UTC, 93 cases | ERFA `iauDat` | `<= 2 ns` |
 | `UT1 - UTC` at 00:00 daily | IERS file | max difference `0 s` over 20 037 days |
 | Leap-boundary noon vs day start | leap physics | `1.676e-3 s` (naive: `0.498 s`) |
 | `FinalPreferred` vs astropy | astropy IERS | `1.1e-16 s` (ordinary days), `0 s` (leap days) |
@@ -62,6 +66,11 @@ CI runs these on every push and tag.
 Every comparison above has an entry point:
 
 - `cargo test --test spice_golden` — 82 CSPICE vectors, offline.
+- `cargo test --test time_contract` — checked contract against CSPICE
+  `STR2ET`.
+- `cargo test --test sclk_spice` — 10 871 bit-exact SCLK cases.
+- `cargo test --test dtdb_observer`, `--test pre_1972` — ERFA and SOFA
+  oracles.
 - `python tools/validate_sclk.py ...` — CSPICE `sct2e` on a mission kernel.
 - `python tools/validate_ut1.py ...` — IERS data and leap physics.
 - `python tools/wgc2_compare.py`, `tools/wgc2_kernel_sweep.py` — live WebGeocalc.

@@ -68,7 +68,8 @@ Notes:
 
 - `precision` is limited to `0..=9`; a larger value is rejected in the schema
   and in the execution layer.
-- `lsk_path` defaults to the bundled `naif0012.tls`.
+- Where a tool accepts `lsk_path` (the table says so), omitting it uses the
+  bundled `naif0012.tls`. GPS tools and `etcal` take no kernel.
 - `tai_seconds` may be replaced by `sec` + `nanos`.
 - `sclk_to_et` and `et_to_sclk` accept continuous ticks. `fields` and
   `clock_string` are `null` when the tick value is not integral.

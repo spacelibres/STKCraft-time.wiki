@@ -8,6 +8,25 @@ Two kinds of checks exist:
 - **Offline** — committed golden data, no network, part of `cargo test`.
 - **External** — needs a live service or a local data file.
 
+## Committed reference fixtures
+
+| Fixture | Cases | Reference | Assertion |
+|---|---|---|---|
+| `tests/golden/utc_to_et.csv` | 82 | CSPICE | `1.1e-12 s` |
+| `tests/golden/contract_utc.csv` | 910 | CSPICE N0067 `STR2ET` | bit-exact |
+| `tests/golden/naif_numbers.csv` | 800 | CSPICE N0067 `PRSDP` | bit-exact |
+| `tests/golden/sclk.csv` | 10 871 | CSPICE `sct2e` / `sce2c` | bit-exact |
+| `tests/golden/dtdb_observer.csv` | 724 | pyerfa observer oracle | `< 2e-17 s` |
+| `tests/golden/pre_1972.csv` | 93 | ERFA `iauDat` | `<= 2 ns` |
+| `tests/golden/wgc2_kernel_selection.csv` | 4 epochs × 3 LSKs | live WGC2 | WGC2 rounding |
+| `tests/golden/tcg_tcb.csv`, `dtdb.csv` | 950 / 1218 | ERFA/SOFA | `2.384e-7 s` / `4.6e-18 s` |
+
+```sh
+cargo test
+```
+
+runs all of them; no network access is required.
+
 ## CSPICE golden vectors (offline)
 
 82 reference vectors generated offline with `tools/gen_golden.py` and
@@ -84,20 +103,38 @@ the check runs offline after the first capture.
 python tools/wgc2_kernel_sweep.py --insecure   # --insecure only if TLS fails
 ```
 
-## SCLK (external data, local run)
+## SCLK (offline and external)
+
+`tests/sclk_spice.rs` replays committed CSPICE references for two real
+mission kernels, in both directions:
+
+| Kernel | Clock | Forward (`sct2e`) | Inverse (`sce2c`) |
+|---|---|---|---|
+| `tests/kernels/MRO_SCLKSCET.00120.tsc` | `-74` | included | included |
+| `tests/kernels/juice_step_250412_v01.tsc` | `-28` | included | included |
+| total | | 2 719 | 8 152 |
+
+Every case compares `f64` bit patterns:
+
+```sh
+cargo test --test sclk_spice
+```
+
+The fixtures include coefficient neighbours and the TDT/ET rounding cases
+that failed earlier (0.93 ns and 119.21 ns). Bit-exact agreement is
+agreement with the reference engine, not a physical clock-calibration
+claim.
+
+`tests/golden/naif_numbers.csv` separately pins the decimal-token parser
+to CSPICE `PRSDP` for 800 tokens, including the JUICE coefficient
+`4.9260090394032E+13`.
+
+The external validator runs the same kernels through CSPICE directly:
 
 ```sh
 python tools/validate_sclk.py \
-    --sclk target/mro_sclk.tsc --id -74 --lsk src/naif0012.tls
+    --sclk tests/kernels/MRO_SCLKSCET.00120.tsc --id -74
 ```
-
-64 samples spanning the kernel:
-
-```text
-max |crate - CSPICE sct2e| = 1.788e-07 s
-```
-
-That is the spacing of an `f64` tick count near `3.8e11`, not a model error.
 
 ## UT1 (external data, local run)
 

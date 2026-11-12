@@ -82,16 +82,44 @@ Rules:
 - each partition must satisfy `start <= end` and both values must be finite;
 - the two arrays must have equal length;
 - cross-partition ordering is **not** required — a clock may jump ahead or
-  regress, and that discontinuity is why a partition exists.
+  regress, and that discontinuity is why a partition exists;
+- each endpoint is rounded to integral ticks before its duration is
+  accumulated, as NAIF does.
+
+The summed durations define the **encoded domain**:
+
+```text
+domain = sum over partitions of (round(end) - round(start))
+```
+
+A tick below the first coefficient or above `domain` is rejected with
+`SclkParse`. A kernel with no partition metadata has no declared upper
+bound.
 
 Partition-aware field and string conversion is **not implemented**:
 `parse_string`, `format_string`, `ticks_from_fields` and `fields_from_ticks`
 return `SclkPartitionsUnsupported` when the kernel has more than one
 partition or a nonzero partition start. Encoded ticks↔ET/TAI remain
-available, so callers who apply partition offsets themselves can still use
-the kernel.
+available inside the domain, so callers who apply partition offsets
+themselves can still use the kernel.
 
 A single partition starting at tick 0 is treated as partitionless.
+
+## String ↔ ET helper
+
+`SclkClock` binds a kernel to an LSK and implements the `SclkMap` trait:
+
+```rust
+use stkcraft_time::sclk::{SclkClock, SclkMap};
+
+let clock = SclkClock { kernel: &kernel, lsk: &lsk };
+let et = clock.sclk_to_et("123:45")?;
+let text = clock.et_to_sclk(et)?;
+```
+
+It is a convenience wrapper over `parse_string` → `ticks_from_fields` →
+`ticks_to_et` and the inverse. It does not add partition support, so a
+partitioned clock still returns `SclkPartitionsUnsupported`.
 
 ## Delimiters
 
@@ -108,18 +136,34 @@ the delimiter selected by `SCLK01_OUTPUT_DELIM`:
 
 ## Validation
 
-`tools/validate_sclk.py` compares this crate with CSPICE `sct2e` on a real
-mission kernel. On `MRO_SCLKSCET`, over 64 samples spanning the whole kernel:
+`tests/sclk_spice.rs` replays committed CSPICE references for two real
+mission kernels — `MRO_SCLKSCET.00120.tsc` (clock `-74`) and
+`juice_step_250412_v01.tsc` (clock `-28`) — in both directions:
 
-```text
-max |crate - CSPICE sct2e| = 1.788e-07 s
-```
+| Direction | Cases |
+|---|---|
+| forward, ticks → ET (`sct2e`) | 2 719 |
+| inverse, ET → ticks (`sce2c`) | 8 152 |
+| total | **10 871** |
 
-That is the spacing of an `f64` tick count near `3.8e11`, not a model error.
+Every case compares `f64` bit patterns, not a tolerance:
 
 ```sh
-python tools/validate_sclk.py --sclk target/mro_sclk.tsc --id -74 --lsk src/naif0012.tls
+cargo test --test sclk_spice
 ```
+
+The fixtures include coefficient neighbours and the TDT/ET rounding cases
+that failed earlier (0.93 ns and 119.21 ns).
+
+The external check runs the same kernels through the Python validator:
+
+```sh
+python tools/validate_sclk.py \
+    --sclk tests/kernels/MRO_SCLKSCET.00120.tsc --id -74
+```
+
+Bit-exact agreement is agreement with the reference engine; it is not a
+claim about the physical calibration of a spacecraft clock.
 
 ## Limits
 
