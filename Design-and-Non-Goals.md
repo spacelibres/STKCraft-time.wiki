@@ -64,7 +64,7 @@ functions. The `contract` module makes the distinction type-level, so a
 | Leap-second prediction | data cannot support it |
 | Full `str2et` text grammar | kernel `@date` literals and typed constructors cover the exercised forms; general civil text is not guessed |
 | SCLK clock types other than 1 | not needed by supported missions |
-| Partition-aware SCLK strings | parsed and exposed, not applied |
+| Partition-aware legacy field-vector helpers | use the separate native string APIs for partitioned clocks |
 | MCP over network transports | stdio only, by design |
 | `chrono`/`time` integration | avoid a second time model in the dependency graph |
 | Polar motion, nutation, precession | separate geodetic problem |
@@ -86,5 +86,5 @@ functions. The `contract` module makes the distinction type-level, so a
   file header, and the generator verifies the digest.
 - Golden vectors and WebGeocalc responses are committed, so the checks run
   offline.
-- Every documented version number is checked by `tests/version_sync.rs`
-  against `Cargo.toml`; a stale page fails the build.
+- Maintained repository version references are checked by `tests/version_sync.rs`.
+  The separate GitHub Wiki is not part of that test and must be reviewed separately.

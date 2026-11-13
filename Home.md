@@ -41,7 +41,7 @@ From crates.io — <https://crates.io/crates/stkcraft-time>:
 
 ```toml
 [dependencies]
-stkcraft-time = "0.1.29"
+stkcraft-time = "0.2.0"
 ```
 
 ```sh
@@ -51,7 +51,7 @@ cargo add stkcraft-time
 `no_std` with `alloc`:
 
 ```toml
-stkcraft-time = { version = "0.1.29", default-features = false }
+stkcraft-time = { version = "0.2.0", default-features = false }
 ```
 
 Minimum supported Rust version: **1.75**. The library forbids `unsafe`.
@@ -79,7 +79,7 @@ assert_eq!(back.second, 60.5);
 | It is | It is not |
 |---|---|
 | A time-scale converter driven by explicit kernels | An ephemeris engine |
-| Bit-compatible with CSPICE time conversions | A CSPICE binding |
+| Bit-exact against CSPICE for documented cases | A CSPICE binding |
 | `no_std`-capable with integer epoch arithmetic | A wrapper around `chrono`/`time` |
 | Explicit about data coverage and model limits | A source of leap-second predictions |
 | Verified against CSPICE, ERFA/SOFA and IERS data | A claim of unbounded physical accuracy |
@@ -109,10 +109,16 @@ asserted that the underlying data does not support.
 | [Building and releasing](Building-and-Releasing) | Toolchains, test matrix, release process |
 | [Troubleshooting](Troubleshooting) | Error meanings and the usual causes |
 
+## Language interfaces
+
+The Python and JavaScript/WASM adapters call the same Rust core. See the
+[language support matrix](https://github.com/spacelibres/STKCraft-time/blob/main/docs/BINDINGS.md)
+for installation, method inventories, limitations and publication status.
+
 ## Status
 
-- Latest release: **0.1.29** (crates.io and GitHub Releases).
-- 165 tests by default, 178 with the `mcp` feature.
+- Latest release: **0.2.0** (crates.io and GitHub Releases).
+- See [verification](Verification) and the repository for current test coverage.
 - CI runs on Linux, macOS and Windows, plus MSRV 1.75, `wasm32-unknown-unknown`
   and `thumbv7em-none-eabi`.
 - License: MIT.

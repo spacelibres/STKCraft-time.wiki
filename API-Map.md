@@ -7,6 +7,8 @@ The authoritative, exhaustive listing is the rustdoc at
 
 | Module | Purpose |
 |---|---|
+| `bdt` | checked BeiDou time coordinates |
+| `wgc_gps` | exercised WebGeocalc GPS and calendar conversions |
 | `calendar` | Gregorian, Julian and Mixed calendars; JDN/JD/MJD conversion |
 | `convert` | UTC, TAI, TT, ET, GPS, UT1 conversions |
 | `coord` | TCG and TCB coordinate scales |
@@ -50,7 +52,9 @@ The authoritative, exhaustive listing is the rustdoc at
 | Ticks → ET | `SclkKernel::ticks_to_et(ticks, &lsk)` |
 | ET → ticks | `SclkKernel::et_to_ticks(et, &lsk)` |
 | Fields ↔ ticks | `ticks_from_fields`, `fields_from_ticks` |
-| Parse encoded ticks | `parse_string`, `format_string` |
+| Parse legacy clock fields | `parse_string`, `format_string` |
+| Partition-aware clock strings | `encode_native_sclk`, `decode_native_sclk` |
+| WGC GPS week/TOW and calendar | `wgc_gps` functions with an explicit LSK |
 | SCLK string ↔ ET | `SclkClock { kernel, lsk }` via the `SclkMap` trait |
 | Parse EOP | `EopTable::from_finals2000a(text)` and `_series` |
 | Restrict to observations | `EopTable::observed_only()` |
@@ -109,7 +113,7 @@ calendar::jd_to_mjd(jd)
 | `Ut1OutOfRange` | epoch or EOP sample outside the table |
 | `EopMissing` / `EopParse` | empty or invalid EOP data |
 | `SclkParse` / `SclkMissing` / `SclkUnsupported` | SCLK text, missing variable, unsupported clock type |
-| `SclkPartitionsUnsupported` | field/string conversion on a partitioned clock |
+| `SclkPartitionsUnsupported` | legacy field/string conversion on a partitioned clock; use native string APIs |
 | `LskParse` / `LskMissing` | LSK text or missing `DELTET` variable |
 | `InvalidFormat` | unsupported `strftime` token |
 | `KernelDateUnsupported` | unsupported `@date` literal; never a missing-kernel report |

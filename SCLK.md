@@ -1,7 +1,6 @@
 # Spacecraft clocks (SCLK)
 
-Support covers **type 1** clocks only, which is what every mission supported
-by the SPICE Toolkit uses. The model follows the NAIF SCLK Required Reading.
+Support covers **type 1** clocks only. The model follows the NAIF SCLK Required Reading.
 
 ## Fields and ticks
 
@@ -96,14 +95,13 @@ A tick below the first coefficient or above `domain` is rejected with
 `SclkParse`. A kernel with no partition metadata has no declared upper
 bound.
 
-Partition-aware field and string conversion is **not implemented**:
-`parse_string`, `format_string`, `ticks_from_fields` and `fields_from_ticks`
-return `SclkPartitionsUnsupported` when the kernel has more than one
-partition or a nonzero partition start. Encoded ticks↔ET/TAI remain
-available inside the domain, so callers who apply partition offsets
-themselves can still use the kernel.
-
-A single partition starting at tick 0 is treated as partitionless.
+The legacy field-vector and string helpers reject multiple partitions or a
+nonzero partition start. Use `encode_native_sclk` and `decode_native_sclk`
+for partition-aware strings. `encode_native_sclk_with_context` preserves
+native parser history when the same `SclkStringContext` is reused. String
+endpoint rounding and continuous tick bounds have separate rules; see the
+[API guide](https://github.com/spacelibres/STKCraft-time/blob/main/docs/API.md)
+and its referenced native evidence for the exercised cases.
 
 ## String ↔ ET helper
 
@@ -117,9 +115,11 @@ let et = clock.sclk_to_et("123:45")?;
 let text = clock.et_to_sclk(et)?;
 ```
 
-It is a convenience wrapper over `parse_string` → `ticks_from_fields` →
-`ticks_to_et` and the inverse. It does not add partition support, so a
-partitioned clock still returns `SclkPartitionsUnsupported`.
+`SclkClock` selects the native string path for multiple partitions or a
+nonzero partition start. The explicit `native_sclk_to_et`,
+`native_sclk_to_et_with_context`, and `native_et_to_sclk` methods preserve
+additional native error details. These APIs cover the recorded reference
+cases; they do not establish exhaustive parity for every clock or kernel.
 
 ## Delimiters
 
@@ -169,5 +169,5 @@ claim about the physical calibration of a spacecraft clock.
 
 - Only clock type 1.
 - No mission SCLK kernel is bundled.
-- Partition offsets are not applied; a partition-aware layer is future work.
-- No clock-string parsing with partition prefixes (`"2/20538:39:768"`).
+- Legacy field-vector helpers do not support partition-aware conversion.
+- Native string parity is limited to the documented reference corpus.

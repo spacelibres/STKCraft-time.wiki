@@ -46,36 +46,38 @@ During development, `cargo run --release` works as well:
 
 ## Tools
 
-| Tool | Arguments | Returns |
+The table below is synchronized with the 0.2.0 repository guide. The
+`wgc_*` GPS and calendar tools accept an optional `lsk_path`; the legacy
+`tai_to_gps` and `gps_to_tai` tools do not. `tools/list` exposes the actual
+schemas supported by the running server.
+
+| Tool | Required arguments | Returns |
 |---|---|---|
-| `lsk_info` | optional `lsk_path` | coverage, entries, source, policy |
-| `delta_at` | `year`, `month`, `day`, optional `lsk_path` | `TAI - UTC` for that UTC date |
-| `utc_to_tai` | UTC fields, optional `calendar`, `lsk_path` | UTC and TAI |
-| `tai_to_utc` | `tai_seconds` or `sec`+`nanos`, `calendar`, `lsk_path` | TAI and UTC |
-| `utc_to_et` | UTC fields, `calendar`, `lsk_path` | UTC and ET |
-| `et_to_utc` | `et`, `calendar`, `lsk_path` | ET and UTC |
-| `tai_to_tt` | TAI, `lsk_path` | TT seconds past J2000 TT |
-| `tai_to_gps` | TAI | GPS seconds past the GPS epoch |
-| `gps_to_tai` | `gps_seconds` | TAI |
-| `utc_to_ut1` | UTC, `eop_path`, optional `eop_series`, `observed_only` | UT1 seconds |
-| `ut1_to_utc` | `ut1_seconds`, `eop_path`, ... | UTC |
-| `sclk_to_et` | `sclk_path`, `spacecraft_id`, `ticks` or `clock_string`, optional `lsk_path` | ticks, optional fields, ET, TAI |
-| `et_to_sclk` | `sclk_path`, `spacecraft_id`, `et` | ticks, optional fields and clock string |
-| `format_utc` | UTC fields, `kind`, `precision`, `pattern`, `calendar`, `lsk_path` | formatted string |
-| `etcal` | `et`, `precision` | SPICE calendar string |
+| `lsk_info` | — (`lsk_path` optional) | Coverage dates/JDNs, entries, source and policy. |
+| `delta_at` | `jdn`, or `year`/`month`/`day` | `TAI - UTC` in whole seconds. |
+| `utc_to_tai` | UTC fields | TAI seconds, sec/nanos, ISO 8601. |
+| `tai_to_utc` | `tai_seconds`, or `sec` + `nanos` | Civil UTC fields and ISO 8601. |
+| `utc_to_et` | UTC fields | NAIF ET. |
+| `et_to_utc` | `et` | Civil UTC fields and ISO 8601. |
+| `tai_to_tt` | `tai_seconds`, or `sec` + `nanos` | TT seconds past J2000 TT. |
+| `tai_to_gps` | `tai_seconds`, or `sec` + `nanos` | GPS seconds past the GPS epoch. |
+| `gps_to_tai` | `gps_seconds` | TAI epoch. |
+| `wgc_week_tow_to_et` | `week_tow`, optional `lsk_path` | Checked ET for a WGC GPS week/TOW string. |
+| `wgc_gps_seconds_to_et` | `gps_seconds`, optional `lsk_path` | Checked ET for finite GPS seconds past GPS zero. |
+| `wgc_et_to_gps_seconds` | `et`, optional `lsk_path` | WGC's six-decimal numeric GPS seconds display cell. |
+| `wgc_gps_seconds_to_week_tow` | `gps_seconds`, optional `lsk_path` | WGC's six-decimal GPS week/TOW display. |
+| `wgc_et_to_calendar` | `et`, `system`, `format`, optional `lsk_path` | WGC-style six-decimal `ymd` or `doy` calendar string. |
+| `utc_to_ut1` | UTC fields, `eop_path` | UT1 seconds past `2000-01-01T00:00:00 UT1`. |
+| `ut1_to_utc` | `ut1_seconds`, `eop_path` | Civil UTC fields and ISO 8601. |
+| `sclk_to_et` | `sclk_path`, `spacecraft_id`, and `ticks` or `clock_string` | Ticks, optional fields, ET and TAI. |
+| `et_to_sclk` | `sclk_path`, `spacecraft_id`, `et` | Ticks, optional fields and clock string. |
+| `format_utc` | UTC fields, optional `kind`, `precision`, `pattern`, `calendar`, `lsk_path` | Formatted string. |
+| `etcal` | `et`, optional `precision` | SPICE calendar string. |
 
-Notes:
 
-- `precision` is limited to `0..=9`; a larger value is rejected in the schema
-  and in the execution layer.
-- Where a tool accepts `lsk_path` (the table says so), omitting it uses the
-  bundled `naif0012.tls`. GPS tools and `etcal` take no kernel.
-- `tai_seconds` may be replaced by `sec` + `nanos`.
-- `sclk_to_et` and `et_to_sclk` accept continuous ticks. `fields` and
-  `clock_string` are `null` when the tick value is not integral.
-- `format_utc` uses the leap-second table for rounding: `23:59:59.9999` with
-  `precision: 3` returns `23:59:60.000` on a leap-second day. Only the final
-  minute is affected.
+WGC display cells are rounded and are not lossless epoch values. Consult
+the [MCP guide](https://github.com/spacelibres/STKCraft-time/blob/main/docs/MCP.md)
+for kernel selection, error handling and complete examples.
 
 ## Example: `utc_to_et`
 

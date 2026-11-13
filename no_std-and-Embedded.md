@@ -10,7 +10,7 @@
 
 ```toml
 # no_std with alloc
-stkcraft-time = { version = "0.1.29", default-features = false }
+stkcraft-time = { version = "0.2.0", default-features = false }
 ```
 
 ## What is guaranteed in `no_std`

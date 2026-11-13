@@ -11,7 +11,7 @@
 | `Ut1OutOfRange` | epoch outside the EOP sample range, or EOP data not loaded | check `EopTable::range()`; the last sample day cannot be interpolated |
 | `EopMissing` / `EopParse` | empty table, blank column, non-finite value | re-fetch `finals2000A.all` |
 | `SclkParse` | field count, modulus, coefficient order, rate, or partition bound problem | compare against the kernel's declared format |
-| `SclkPartitionsUnsupported` | field/string conversion on a partitioned clock | use encoded ticks, or apply partition offsets yourself |
+| `SclkPartitionsUnsupported` | field/string conversion on a partitioned clock | use `encode_native_sclk` or `decode_native_sclk` for partitioned strings |
 | `SclkUnsupported` | clock type other than 1 | not implemented |
 | `InvalidDate` / `InvalidTime` / `InvalidSecond` | civil fields outside the calendar or `0..61 s` | validate input before conversion |
 | `InvalidFormat` | unsupported `%` token in `strftime` | see the token list in [Formatting](Formatting) |
@@ -49,9 +49,9 @@ the next day's `00:00:00`.
 
 ### Why is my SCLK string rejected with `SclkPartitionsUnsupported`?
 
-The kernel declares a nonzero partition start or more than one partition.
-This version parses partition bounds but does not apply them to field or
-string conversion. Encoded ticks↔ET/TAI still work. See [SCLK](SCLK).
+The legacy field-vector and string helpers reject multiple partitions or a
+nonzero partition start. Use the native string APIs instead; for parser
+history across calls, retain an `SclkStringContext`. See [SCLK](SCLK).
 
 ### Why does a different LSK change the result by seconds?
 
@@ -61,9 +61,11 @@ kernel selection testable. See [Verification](Verification).
 
 ### Why is my `f64` result slightly different from WebGeocalc?
 
-WebGeocalc prints fewer digits. This crate agrees with CSPICE to about
-`1e-12 s`; the visible difference is output rounding and the `f64` spacing at
-that magnitude (about 60 ns). More digits are not more accuracy.
+WebGeocalc displays rounded values. Differences can also arise from
+selected kernels, input representations, conversion routes, models and
+floating-point environments. Compare the same inputs and consult the
+[documented verification](Verification); a display match alone does not
+establish binary equality.
 
 ### Can I format or parse an arbitrary date string?
 
