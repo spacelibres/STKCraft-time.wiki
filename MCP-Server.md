@@ -46,7 +46,7 @@ During development, `cargo run --release` works as well:
 
 ## Tools
 
-The table below is synchronized with the 0.2.0 repository guide. The
+The table below is synchronized with the 0.2.1 repository guide. The
 `wgc_*` GPS and calendar tools accept an optional `lsk_path`; the legacy
 `tai_to_gps` and `gps_to_tai` tools do not. `tools/list` exposes the actual
 schemas supported by the running server.
