@@ -32,3 +32,6 @@
 - [Releases](https://github.com/spacelibres/STKCraft-time/releases)
 - [Source](https://github.com/spacelibres/STKCraft-time)
 - [STKCraft](https://www.stkcraft.com)
+
+- [Presentation and languages](Presentation)
+- [Webhook administration](Webhooks)

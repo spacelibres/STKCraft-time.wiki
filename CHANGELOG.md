@@ -1,5 +1,15 @@
 # Wiki changelog
 
+## [0.2.5] - 2026-12-17
+
+### Added
+
+- Link the verified bilingual documentation portal, presentation contract, current screenshots and Webhook administration guide.
+
+### Changed
+
+- Synchronize current installation and MCP version references with the published release.
+
 ## [0.2.1] - 2026-11-13
 
 ### Changed

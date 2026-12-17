@@ -41,7 +41,7 @@ From crates.io — <https://crates.io/crates/stkcraft-time>:
 
 ```toml
 [dependencies]
-stkcraft-time = "0.2.1"
+stkcraft-time = "0.2.5"
 ```
 
 ```sh
@@ -51,7 +51,7 @@ cargo add stkcraft-time
 `no_std` with `alloc`:
 
 ```toml
-stkcraft-time = { version = "0.2.1", default-features = false }
+stkcraft-time = { version = "0.2.5", default-features = false }
 ```
 
 Minimum supported Rust version: **1.75**. The library forbids `unsafe`.
@@ -117,7 +117,7 @@ for installation, method inventories, limitations and publication status.
 
 ## Status
 
-- Latest release: **0.2.1** (crates.io and GitHub Releases).
+- Latest release: **0.2.5** (crates.io and GitHub Releases).
 - See [verification](Verification) and the repository for current test coverage.
 - CI runs on Linux, macOS and Windows, plus MSRV 1.75, `wasm32-unknown-unknown`
   and `thumbv7em-none-eabi`.
@@ -128,3 +128,11 @@ for installation, method inventories, limitations and publication status.
 Use the [issue tracker](https://github.com/spacelibres/STKCraft-time/issues).
 Include the crate version, the enabled features, the kernel files in use
 (LSK/SCLK/EOP names and dates), and the exact input that failed.
+
+## Documentation portal
+
+[Open the bilingual Time portal](https://spacelibres.github.io/STKCraft-time/). English scientific contracts remain authoritative; Chinese is presentation translation.
+
+[![Time portal](https://raw.githubusercontent.com/wiki/spacelibres/STKCraft-time/images/time-zh-dark.jpg)](https://raw.githubusercontent.com/wiki/spacelibres/STKCraft-time/images/time-zh-dark.jpg)
+
+See [presentation scope](Presentation) and [Webhook operations](Webhooks).
